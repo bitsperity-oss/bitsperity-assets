@@ -160,7 +160,57 @@ def committer(d):  # Committer: a seal with a check
     line(d, [(-0.4, 0.02), (-0.1, 0.32), (0.45, -0.3)], 15)
 
 
-AGENTS = [floor, notify, scorecard, macro, themes, hunt, depth, hygiene, book, tape, plan, pulse, thesis, committer]
+# Spero 2's seats.
+def committee(d):  # Committee: five seats around a round table, one decision in the middle
+    ring(d, 0, 0, 0.55, 9)
+    for i in range(5):
+        a = -math.pi / 2 + i * 2 * math.pi / 5
+        dot(d, 0.85 * math.cos(a), 0.85 * math.sin(a), 18, GOLD)
+    d.polygon([(u(0), u(-0.22)), (u(0.2), u(0.0)), (u(0), u(0.22)), (u(-0.2), u(0.0))], fill=GOLD_HI + (255,))
+
+
+def watcher(d):  # Watcher: a shield with a small eye
+    pts = [(-0.7, -0.75), (0.7, -0.75), (0.7, 0.05), (0, 0.85), (-0.7, 0.05), (-0.7, -0.75)]
+    line(d, pts, 10)
+    arc(d, 0, 0.35, 0.65, 225, 315, 8)
+    arc(d, 0, -0.55, 0.65, 45, 135, 8)
+    dot(d, 0, -0.1, 14, GOLD)
+
+
+def research(d):  # Research: an open book with a compass needle above it
+    line(d, [(-0.9, 0.0), (-0.9, 0.75), (0, 0.85), (0.9, 0.75), (0.9, 0.0)], 9)
+    line(d, [(0, 0.1), (0, 0.85)], 7, GOLD)
+    for y in (0.3, 0.5):
+        line(d, [(-0.7, y), (-0.2, y + 0.04)], 5, GOLD, 200)
+        line(d, [(0.2, y + 0.04), (0.7, y)], 5, GOLD, 200)
+    ring(d, 0, -0.45, 0.38, 7)
+    d.polygon([(u(0), u(-0.78)), (u(0.08), u(-0.45)), (u(0), u(-0.12)), (u(-0.08), u(-0.45))], fill=GOLD_HI + (255,))
+
+
+def judge(d):  # Judge: a balance scale
+    line(d, [(0, -0.75), (0, 0.7)], 9)
+    line(d, [(-0.45, 0.78), (0.45, 0.78)], 9)
+    line(d, [(-0.75, -0.5), (0.75, -0.5)], 8)
+    dot(d, 0, -0.78, 14)
+    for x in (-0.75, 0.75):
+        line(d, [(x, -0.5), (x - 0.25, 0.05)], 4, GOLD, 220)
+        line(d, [(x, -0.5), (x + 0.25, 0.05)], 4, GOLD, 220)
+        arc(d, x, -0.12, 0.28, 20, 160, 8)
+
+
+def graph(d):  # Graph: scenarios to bets, with a dashed hedge
+    nodes = {"s": (0, -0.75), "a": (-0.55, -0.05), "b": (0.45, -0.1), "c": (-0.8, 0.7), "e": (-0.25, 0.7), "h": (0.75, 0.6)}
+    for p, q in (("s", "a"), ("s", "b"), ("a", "c"), ("a", "e")):
+        line(d, [nodes[p], nodes[q]], 7, GOLD, 230)
+    (x0, y0), (x1, y1) = nodes["b"], nodes["h"]
+    for t in (0.1, 0.4, 0.7):
+        line(d, [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t), (x0 + (x1 - x0) * (t + 0.18), y0 + (y1 - y0) * (t + 0.18))], 7, GOLD_HI)
+    for k, (x, y) in nodes.items():
+        dot(d, x, y, 24 if k == "s" else 17, GOLD_HI if k in ("s", "h") else GOLD)
+
+
+AGENTS = [floor, notify, scorecard, macro, themes, hunt, depth, hygiene, book, tape, plan, pulse, thesis, committer,
+          committee, watcher, research, judge, graph]
 
 
 def render(draw_symbol, seed):

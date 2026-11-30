@@ -9,7 +9,7 @@ One folder per app. Sources (SVG) live in `<app>/src/`.
 | `horizon/landing/` | landing page before and after the Idea Engine rework |
 | `horizon/settings/` | Settings before (nine tabs) and after (five sections), signed out, as contact sheets |
 | `moonstone/` | banner, signer flow diagram, principles |
-| `spero/` | banner, and one avatar per agent of the Spero forest (`<agent>.jpg`, 512×512), drawn by `spero/src/spero_art.py` |
+| `spero/` | banner, and one avatar per agent of the Spero forest, Spero 2's seats (committee, watcher, research, judge, graph) included (`<agent>.jpg`, 512×512), drawn by `spero/src/spero_art.py` |
 | `ascent/` | banner |
 | `beacon/` | banner |
 | `canopy/` | banner |
